@@ -1,0 +1,40 @@
+# Hyprland core
+hyprland
+xdg-desktop-portal-hyprland
+xdg-desktop-portal-gtk
+polkit-gnome
+
+# Bar, launcher, notifications, lock, power
+waybar
+rofi
+mako
+wlogout
+hyprlock
+hypridle
+swww
+
+# Terminal and tools
+kitty
+chezmoi
+grim
+slurp
+wl-clipboard
+cliphist
+brightnessctl
+playerctl
+pavucontrol
+jq
+
+# Networking, Bluetooth, files, keyring
+networkmanager
+network-manager-applet
+impala
+blueman
+nautilus
+gnome-keyring
+
+# Look
+papirus-icon-theme
+gnome-tweaks
+
+# AUR packages (install with paru): adw-gtk3

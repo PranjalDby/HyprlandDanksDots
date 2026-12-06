@@ -1,0 +1,3 @@
+#!/bin/bash
+# packages.txt hash: {{ include "dot_local/share/dotfiles/packages.txt" | sha256sum }}
+grep -vE '^\s*(#|$)' "$HOME/.local/share/dotfiles/packages.txt" | xargs -r sudo pacman -S --needed --noconfirm

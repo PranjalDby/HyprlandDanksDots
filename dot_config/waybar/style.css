@@ -139,7 +139,22 @@ window#waybar {
 }
 
 /* ---------- Media and input ---------- */
-#mpris { color: #9ece6a; }
+#custom-mpris-visual {
+  background: #1f2335;
+  color: #9ece6a;
+  margin: 5px 3px;
+  padding: 0 12px;
+  border-radius: 16px;
+  border: 1px solid #292e42;
+}
+
+#custom-mpris-visual.paused {
+  color: #565f89;
+}
+
+#custom-mpris-visual:hover {
+  background: #292e42;
+}
 #idle_inhibitor { color: #e0af68; }
 #idle_inhibitor.activated { color: #f7768e; }
 #language { color: #7dcfff; }

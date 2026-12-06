@@ -9,7 +9,6 @@
 
   "modules-left": [
     "hyprland/workspaces",
-    "hyprland/special",
     "wlr/taskbar"
   ],
   "modules-center": [
@@ -18,7 +17,7 @@
     "custom/notify"
   ],
   "modules-right": [
-    "mpris",
+    "custom/mpris-visual",
     "idle_inhibitor",
     "hyprland/language",
     "privacy",
@@ -39,13 +38,6 @@
     "format": "{id}",
     "sort-by-number": true,
     "persistent-workspaces": { "*": 5 }
-  },
-
-  "hyprland/special": {
-    "format": " {name}",
-    "show-empty": false,
-    "tooltip-format": "Scratchpad: click to toggle",
-    "on-click": "hyprctl dispatch 'hl.dsp.workspace.toggle_special(\"scratch\")'"
   },
 
   "wlr/taskbar": {
@@ -74,18 +66,23 @@
     "on-click": "makoctl dismiss -a"
   },
 
-  "mpris": {
-    "format": "{player_icon} {title}",
-    "format-paused": "{status_icon} {title}",
-    "max-length": 30,
-    "player-icons": { "default": "" },
-    "status-icons": { "paused": "" },
-    "on-click": "playerctl play-pause"
+  "custom/mpris-visual": {
+    "return-type": "json",
+    "exec": "~/.local/bin/mpris-visual",
+    "interval": 2,
+    "hide-empty-text": true,
+    "on-click": "playerctl play-pause",
+    "on-scroll-up": "playerctl next",
+    "on-scroll-down": "playerctl previous",
+    "escape": true
   },
 
   "idle_inhibitor": {
     "format": "{icon}",
-    "format-icons": { "activated": "", "deactivated": "" },
+    "format-icons": {
+      "activated": "\uf06e",
+      "deactivated": "\uf070"
+    },
     "tooltip-format-activated": "Caffeine on (screen stays awake)",
     "tooltip-format-deactivated": "Caffeine off"
   },
