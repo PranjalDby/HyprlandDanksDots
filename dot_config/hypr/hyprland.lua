@@ -1,22 +1,22 @@
--- Hyprland configuration (Lua) — https://wiki.hypr.land/configuring/
+-- Hyprland configuration (Lua)
+-- Reference: https://wiki.hypr.land/configuring/
 
 mainMod = "SUPER"
--- DMS_STARTUP_BEGIN
+
+-- ---------- Autostart ----------
 hl.on("hyprland.start", function()
 	hl.exec_cmd("dbus-update-activation-environment --systemd --all")
-	if not os.getenv("HYPRLAND_NO_SD_TARGET") then
-		hl.exec_cmd("systemctl --user start hyprland-session.target")
-	end
+	hl.exec_cmd("/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1")
+	hl.exec_cmd("waybar")
+	hl.exec_cmd("mako")
 end)
--- DMS_STARTUP_END
 
+-- ---------- Look and input ----------
 hl.config({
 	input = {
-		-- empty inherits XKB_DEFAULT_LAYOUT (libxkbcommon), falls back to "us"
 		kb_layout = "us",
 		numlock_by_default = true,
-		follow_mouse = 0,
-		-- dms/input.lua is required later and wins per key
+		follow_mouse = 1,
 		touchpad = {
 			tap_to_click = true,
 			natural_scroll = true,
@@ -59,40 +59,36 @@ hl.animation({ leaf = "windowsMove", enabled = true, speed = 4, bezier = "defaul
 hl.animation({ leaf = "fade", enabled = true, speed = 3, bezier = "default" })
 hl.animation({ leaf = "border", enabled = true, speed = 3, bezier = "default" })
 
-hl.window_rule({ match = { class = "^(org\\.wezfurlong\\.wezterm)$" }, tile = true })
-hl.window_rule({ match = { class = "^(org\\.gnome\\.)" }, rounding = 12 })
-hl.window_rule({ match = { class = "^(gnome-control-center)$" }, tile = true })
+-- ---------- Window rules ----------
 hl.window_rule({ match = { class = "^(pavucontrol)$" }, tile = true })
 hl.window_rule({ match = { class = "^(nm-connection-editor)$" }, tile = true })
-hl.window_rule({ match = { class = "^(org\\.gnome\\.Calculator)$" }, float = true })
 hl.window_rule({ match = { class = "^(gnome-calculator)$" }, float = true })
-hl.window_rule({ match = { class = "^(galculator)$" }, float = true })
 hl.window_rule({ match = { class = "^(blueman-manager)$" }, float = true })
 hl.window_rule({ match = { class = "^(xdg-desktop-portal)$" }, float = true })
-hl.window_rule({
-	match = { class = "^(steam)$", title = "^(notificationtoasts)" },
-	no_initial_focus = true,
-	pin = true,
-})
+hl.window_rule({ match = { class = "^(zoom)$" }, float = true })
 hl.window_rule({
 	match = { class = "^(firefox)$", title = "^(Picture-in-Picture)$" },
 	float = true,
 })
-hl.window_rule({ match = { class = "^(zoom)$" }, float = true })
-hl.layer_rule({ match = { namespace = "^(quickshell)$" }, no_anim = true })
-hl.layer_rule({ match = { namespace = "^dms:.*" }, no_anim = true })
 
-require("dms.colors")
-require("dms.outputs")
-require("dms.layout")
-require("dms.cursor")
-require("dms.binds")
-require("dms.binds-user")
-require("dms.windowrules")
+-- Kitty: the Wi-Fi picker floats in the center
+hl.window_rule({
+	match = { class = "^(wifi)$" },
+	float = true,
+	size = "700 500",
+	center = true,
+})
 
-require("envs")
-require("autostart")
-require("input")
-require("mirror")
+-- Kitty: the scratchpad floats in the center
+hl.window_rule({
+	match = { class = "^(scratchpad)$" },
+	workspace = "special:scratch",
+	float = true,
+	size = "1000 600",
+	center = true,
+})
+-- ---------- Keybinds (in binds-user.lua) ----------
+require("binds-user")
+require("looknfeel")
 require("monitors")
-require("dms-theme-sync")
+require("autostart")

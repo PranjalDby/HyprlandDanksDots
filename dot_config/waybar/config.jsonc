@@ -1,0 +1,179 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 36,
+  "spacing": 6,
+  "output": ["*"],
+  "exclusive": true,
+  "reload_style_on_change": true,
+
+  "modules-left": [
+    "hyprland/workspaces",
+    "hyprland/special",
+    "wlr/taskbar"
+  ],
+  "modules-center": [
+    "custom/power",
+    "clock",
+    "custom/notify"
+  ],
+  "modules-right": [
+    "mpris",
+    "idle_inhibitor",
+    "hyprland/language",
+    "privacy",
+    "backlight",
+    "tray",
+    "bluetooth",
+    "network",
+    "pulseaudio",
+    "pulseaudio#microphone",
+    "battery",
+    "cpu",
+    "memory",
+    "temperature",
+    "disk"
+  ],
+
+  "hyprland/workspaces": {
+    "format": "{id}",
+    "sort-by-number": true,
+    "persistent-workspaces": { "*": 5 }
+  },
+
+  "hyprland/special": {
+    "format": " {name}",
+    "show-empty": false,
+    "tooltip-format": "Scratchpad: click to toggle",
+    "on-click": "hyprctl dispatch 'hl.dsp.workspace.toggle_special(\"scratch\")'"
+  },
+
+  "wlr/taskbar": {
+    "format": "{icon}",
+    "icon-size": 16,
+    "tooltip-format": "{title}",
+    "on-click": "activate"
+  },
+
+  "custom/power": {
+    "format": "⏻",
+    "tooltip-format": "Power menu",
+    "on-click": "~/.local/bin/power-menu"
+  },
+
+
+  "clock": {
+    "format": " {:%a %d %b  %H:%M}",
+    "tooltip-format": "<tt>{calendar}</tt>",
+    "calendar": {}
+  },
+
+  "custom/notify": {
+    "format": "",
+    "tooltip-format": "Clear notifications",
+    "on-click": "makoctl dismiss -a"
+  },
+
+  "mpris": {
+    "format": "{player_icon} {title}",
+    "format-paused": "{status_icon} {title}",
+    "max-length": 30,
+    "player-icons": { "default": "" },
+    "status-icons": { "paused": "" },
+    "on-click": "playerctl play-pause"
+  },
+
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "format-icons": { "activated": "", "deactivated": "" },
+    "tooltip-format-activated": "Caffeine on (screen stays awake)",
+    "tooltip-format-deactivated": "Caffeine off"
+  },
+
+  "hyprland/language": {
+    "format": " {short}",
+    "tooltip-format": "{long}"
+  },
+
+  "privacy": {
+    "icon-size": 14,
+    "transition-duration": 250
+  },
+
+  "backlight": {
+    "format": "{icon} {percent}%",
+    "format-icons": ["", ""],
+    "on-scroll-up": "brightnessctl set 5%+",
+    "on-scroll-down": "brightnessctl set 5%-"
+  },
+
+  "tray": {
+    "icon-size": 16,
+    "spacing": 8
+  },
+
+  "bluetooth": {
+    "format": "",
+    "format-disabled": "󰂲",
+    "format-connected": " {num_connections}",
+    "tooltip-format": "{controller_alias}",
+    "on-click": "blueman-manager"
+  },
+
+  "network": {
+    "format-wifi": " {essid}",
+    "format-ethernet": " {ipaddr}",
+    "format-disconnected": "󰖪",
+    "tooltip-format-wifi": "{essid} ({signalStrength}%)  {ipaddr}",
+    "tooltip-format-ethernet": "{ifname}: {ipaddr}",
+    "on-click": "kitty --class wifi -e impala"
+  },
+
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": "󰖁",
+    "format-icons": { "default": ["", "", ""] },
+    "on-click": "pavucontrol",
+    "on-scroll-up": "pactl set-sink-volume @DEFAULT_SINK@ +5%",
+    "on-scroll-down": "pactl set-sink-volume @DEFAULT_SINK@ -5%"
+  },
+
+  "pulseaudio#microphone": {
+    "format": "{format_source}",
+    "format-source": "",
+    "format-source-muted": "",
+    "on-click": "pactl set-source-mute @DEFAULT_SOURCE@ toggle"
+  },
+
+  "battery": {
+    "states": { "warning": 25, "critical": 12 },
+    "format": "{icon} {capacity}%",
+    "format-charging": " {capacity}%",
+    "format-plugged": " {capacity}%",
+    "format-icons": ["", "", "", "", ""],
+    "tooltip-format": "{timeTo}"
+  },
+
+  "cpu": {
+    "format": " {usage}%",
+    "interval": 2,
+    "tooltip-format": "CPU {usage}% · load {load}"
+  },
+
+  "memory": {
+    "format": " {}%",
+    "tooltip-format": "Used {used:0.1f} GiB of {total:0.1f} GiB"
+  },
+
+  "temperature": {
+    "critical-threshold": 85,
+    "format": " {temperatureC}°C",
+    "tooltip-format": "{temperatureC}°C"
+  },
+
+  "disk": {
+    "path": "/",
+    "format": " {percentage_used}%",
+    "tooltip-format": "{used} used of {total}"
+  }
+}

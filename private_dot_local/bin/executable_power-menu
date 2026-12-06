@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Toggle the power menu: close it if open, otherwise open it.
+if pgrep -x wlogout >/dev/null; then
+  pkill -x wlogout
+else
+  wlogout -b 4
+fi

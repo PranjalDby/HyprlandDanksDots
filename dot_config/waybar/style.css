@@ -1,0 +1,176 @@
+* {
+  font-family: "JetBrainsMono Nerd Font", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+  box-shadow: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+window#waybar {
+  background: transparent;
+  color: #c0caf5;
+}
+
+/* ---------- Shared pill ---------- */
+#workspaces,
+#taskbar,
+#special,
+#hyprland-special,
+#custom-power,
+#custom-lock,
+#clock,
+#custom-notify,
+#mpris,
+#idle_inhibitor,
+#language,
+#privacy,
+#backlight,
+#tray,
+#bluetooth,
+#network,
+#pulseaudio,
+#battery,
+#cpu,
+#memory,
+#temperature,
+#disk {
+  background: #1f2335;
+  color: #c0caf5;
+  margin: 5px 3px;
+  padding: 0 11px;
+  border-radius: 10px;
+  border: 1px solid #292e42;
+}
+
+/* Hover highlight for clickable pills */
+#custom-power:hover,
+#custom-lock:hover,
+#custom-notify:hover,
+#clock:hover,
+#special:hover,
+#hyprland-special:hover,
+#bluetooth:hover,
+#network:hover,
+#pulseaudio:hover,
+#backlight:hover,
+#battery:hover,
+#cpu:hover,
+#memory:hover {
+  background: #292e42;
+}
+
+/* ---------- Workspaces ---------- */
+#workspaces {
+  padding: 0 4px;
+}
+
+#workspaces button {
+  padding: 0 7px;
+  margin: 3px 1px;
+  min-width: 20px;
+  font-weight: 700;
+  color: #565f89;
+  background: transparent;
+  border-radius: 8px;
+}
+
+#workspaces button:hover {
+  color: #c0caf5;
+  background: #292e42;
+}
+
+#workspaces button.active {
+  color: #1a1b26;
+  background: #7aa2f7;
+}
+
+#workspaces button.urgent {
+  color: #1a1b26;
+  background: #f7768e;
+}
+
+/* ---------- Taskbar ---------- */
+#taskbar {
+  padding: 0 4px;
+}
+
+#taskbar button {
+  padding: 0 4px;
+  margin: 0 1px;
+  border-radius: 8px;
+  background: transparent;
+}
+
+#taskbar button.active {
+  background: #292e42;
+}
+
+/* ---------- Special workspace (scratchpad) ---------- */
+#special,
+#hyprland-special {
+  color: #bb9af7;
+}
+
+/* ---------- Center: power, lock, clock, notifications ---------- */
+#custom-power {
+  color: #f7768e;
+  margin-right: 8px;
+  padding: 0 14px;
+}
+
+#custom-lock {
+  color: #7aa2f7;
+  margin-right: 14px;
+  padding: 0 14px;
+}
+
+#clock {
+  color: #7dcfff;
+  font-weight: 700;
+  padding: 0 16px;
+}
+
+#custom-notify {
+  color: #e0af68;
+  margin-left: 14px;
+}
+
+/* ---------- Media and input ---------- */
+#mpris { color: #9ece6a; }
+#idle_inhibitor { color: #e0af68; }
+#idle_inhibitor.activated { color: #f7768e; }
+#language { color: #7dcfff; }
+#privacy { padding: 0 8px; }
+
+/* ---------- System ---------- */
+#backlight { color: #e0af68; }
+#bluetooth { color: #7aa2f7; }
+#bluetooth.connected { color: #73daca; }
+#network { color: #73daca; }
+#pulseaudio { color: #e0af68; }
+#pulseaudio.muted { color: #565f89; }
+#battery { color: #9ece6a; }
+#battery.charging { color: #7aa2f7; }
+#battery.warning:not(.charging) { color: #e0af68; }
+#battery.critical:not(.charging) {
+  color: #f7768e;
+  background: #3b2232;
+}
+#cpu { color: #9ece6a; }
+#cpu.warning { color: #e0af68; }
+#cpu.critical { color: #f7768e; }
+#memory { color: #bb9af7; }
+#temperature { color: #e0af68; }
+#temperature.critical { color: #f7768e; }
+#disk { color: #bb9af7; }
+
+#tray {
+  padding: 0 6px;
+}
+
+#tray > .needs-attention {
+  background: #3b2232;
+}
