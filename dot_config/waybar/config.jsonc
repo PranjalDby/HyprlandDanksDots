@@ -150,7 +150,7 @@
   "format-charging": " {capacity}%",
   "format-plugged": " {capacity}%",
   "format-icons": ["", "", "", "", ""],
-  "tooltip-format": "{timeTo}  ·  profile: {power_profile}",
+  "tooltip-format": "{timeTo}",
   "on-click": "~/.local/bin/power-toggle"
  },
  "custom/power-profile": {
