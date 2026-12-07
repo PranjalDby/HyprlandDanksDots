@@ -19,7 +19,6 @@
   "modules-right": [
     "custom/mpris-visual",
     "idle_inhibitor",
-    "hyprland/language",
     "privacy",
     "backlight",
     "tray",
@@ -54,11 +53,22 @@
   },
 
 
-  "clock": {
-    "format": " {:%a %d %b  %H:%M}",
-    "tooltip-format": "<tt>{calendar}</tt>",
-    "calendar": {}
-  },
+ "clock": {
+  "format": " {:%a %d %b  %H:%M}",
+  "tooltip": false,
+  "on-click": "eww open --toggle calendar"
+ },
+
+"custom/mpris-visual": {
+  "return-type": "json",
+  "exec": "/home/pranjal/.local/bin/mpris-visual",
+  "interval": 1,
+  "hide-empty-text": true,
+  "on-click": "eww open --toggle media",
+  "on-scroll-up": "playerctl next",
+  "on-scroll-down": "playerctl previous",
+  "escape": true
+ },
 
   "custom/notify": {
     "format": "",
@@ -66,16 +76,7 @@
     "on-click": "makoctl dismiss -a"
   },
 
-  "custom/mpris-visual": {
-    "return-type": "json",
-    "exec": "~/.local/bin/mpris-visual",
-    "interval": 2,
-    "hide-empty-text": true,
-    "on-click": "playerctl play-pause",
-    "on-scroll-up": "playerctl next",
-    "on-scroll-down": "playerctl previous",
-    "escape": true
-  },
+ 
 
   "idle_inhibitor": {
     "format": "{icon}",
@@ -123,7 +124,8 @@
     "format-disconnected": "󰖪",
     "tooltip-format-wifi": "{essid} ({signalStrength}%)  {ipaddr}",
     "tooltip-format-ethernet": "{ifname}: {ipaddr}",
-    "on-click": "kitty --class wifi -e impala"
+    "on-click": "~/.local/bin/wifi-picker",
+    "on-click-right": "kitty --class wifi -e nmtui" 
   },
 
   "pulseaudio": {
@@ -143,12 +145,19 @@
   },
 
   "battery": {
-    "states": { "warning": 25, "critical": 12 },
-    "format": "{icon} {capacity}%",
-    "format-charging": " {capacity}%",
-    "format-plugged": " {capacity}%",
-    "format-icons": ["", "", "", "", ""],
-    "tooltip-format": "{timeTo}"
+  "states": { "warning": 25, "critical": 12 },
+  "format": "{icon} {capacity}%",
+  "format-charging": " {capacity}%",
+  "format-plugged": " {capacity}%",
+  "format-icons": ["", "", "", "", ""],
+  "tooltip-format": "{timeTo}  ·  profile: {power_profile}",
+  "on-click": "~/.local/bin/power-toggle"
+ },
+ "custom/power-profile": {
+    "exec": "powerprofilesctl get",
+    "interval": 3,
+    "format": " {}",
+    "tooltip": false
   },
 
   "cpu": {

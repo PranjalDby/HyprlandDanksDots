@@ -8,7 +8,7 @@ hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("rofi -show drun"))
 hl.bind(mainMod .. " + Tab", hl.dsp.exec_cmd("rofi -show window"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("nautilus --new-window ~"))
 hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd("wlogout"))
-hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("kitty --class wifi -e impala"))
+hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("kitty --class wifi -e nmtui"))
 
 -- ---------- Scratchpad ----------
 hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special("scratch"))
@@ -63,7 +63,10 @@ hl.bind("XF86AudioMute", hl.dsp.exec_cmd("pactl set-sink-mute @DEFAULT_SINK@ tog
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl set 5%+"))
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 5%-"))
 
+-- Wallpaper picker (rofi grid)
+hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/wallpaper"))
+-- Random wallpaper
+hl.bind(mainMod .. " + CTRL + P", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/wallpaper random"))
 
 -- ---------- Lock ----------
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
-hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/power-menu"))

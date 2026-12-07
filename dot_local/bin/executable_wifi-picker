@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# Wi-Fi picker: instant list from cached scan results, rescans in background.
+set -uo pipefail
+
+THEME="$HOME/.config/rofi/config.rasi"
+notify() { command -v notify-send >/dev/null && notify-send "Wi-Fi" "$1" || true; }
+
+# Make sure the radio is on (fast check, only acts when off)
+[ "$(nmcli radio wifi)" = "enabled" ] || nmcli radio wifi on
+
+# Refresh results for next time, without waiting for it
+(nmcli device wifi rescan >/dev/null 2>&1 &)
+
+current=$(nmcli -t -f ACTIVE,SSID dev wifi | awk -F: '$1=="yes"{print $2; exit}')
+
+list=$(nmcli -t -f SSID,SIGNAL,SECURITY dev wifi list --rescan no \
+  | awk -F: -v cur="$current" '
+      $1 != "" && !seen[$1]++ {
+        mark = ($1 == cur) ? "● " : "  "
+        sec  = ($3 == "" || $3 == "--") ? "open" : $3
+        printf "%s%s  %s%%  %s\n", mark, $1, $2, sec
+      }')
+
+choice=$(printf 'Turn Wi-Fi off\nDisconnect\n%s\n' "$list" \
+  | rofi -dmenu -i -p "Wi-Fi" -theme "$THEME") || exit 0
+[ -z "$choice" ] && exit 0
+
+case "$choice" in
+  "Turn Wi-Fi off") nmcli radio wifi off; notify "Wi-Fi off"; exit 0 ;;
+  "Disconnect")
+    dev=$(nmcli -t -f DEVICE,TYPE device | awk -F: '$2=="wifi"{print $1; exit}')
+    nmcli device disconnect "$dev"; notify "Disconnected"; exit 0 ;;
+esac
+
+# Strip the marker and everything after the SSID
+ssid=$(sed -E 's/^(● |  )//; s/  [0-9]+%.*$//' <<<"$choice")
+
+# Saved network: connect without a prompt
+if nmcli -t -f NAME connection show | grep -Fxq "$ssid"; then
+  nmcli connection up id "$ssid" && notify "Connected to $ssid" || notify "Failed: $ssid"
+  exit 0
+fi
+
+# New network: ask for a password only if it's secured
+security=$(nmcli -t -f SSID,SECURITY dev wifi list --rescan no \
+  | awk -F: -v s="$ssid" '$1==s{print $2; exit}')
+if [ -z "$security" ] || [ "$security" = "--" ]; then
+  nmcli device wifi connect "$ssid" && notify "Connected to $ssid" || notify "Failed: $ssid"
+else
+  pass=$(: | rofi -dmenu -password -p "Password for $ssid" -theme "$THEME") || exit 0
+  [ -z "$pass" ] && exit 0
+  nmcli device wifi connect "$ssid" password "$pass" \
+    && notify "Connected to $ssid" || notify "Failed: $ssid"
+fi

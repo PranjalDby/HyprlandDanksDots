@@ -120,6 +120,14 @@ window#waybar {
   margin-right: 8px;
   padding: 0 14px;
 }
+#custom-power-profile {
+  color: #7dcfff;
+  padding: 0 8px;
+}
+
+#battery:hover {
+  background: rgba(40, 44, 62, 0.78);
+}
 
 #custom-lock {
   color: #7aa2f7;
@@ -155,6 +163,7 @@ window#waybar {
 #custom-mpris-visual:hover {
   background: #292e42;
 }
+
 #idle_inhibitor { color: #e0af68; }
 #idle_inhibitor.activated { color: #f7768e; }
 #language { color: #7dcfff; }

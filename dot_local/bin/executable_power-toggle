@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Cycle power profile: power-saver -> balanced -> performance -> power-saver
+set -uo pipefail
+
+order=(power-saver balanced performance)
+current=$(powerprofilesctl get 2>/dev/null) || exit 1
+
+next=${order[0]}
+for i in "${!order[@]}"; do
+  if [ "${order[$i]}" = "$current" ]; then
+    next=${order[$(( (i + 1) % ${#order[@]} ))]}
+    break
+  fi
+done
+
+powerprofilesctl set "$next"
+command -v notify-send >/dev/null && notify-send "Power profile" "$next" || true
